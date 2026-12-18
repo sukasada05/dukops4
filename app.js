@@ -647,7 +647,6 @@ async function loadSelectedDesa() {
         
         kordinatList = coordinates.map(coord => `${String(coord.lat).replace(/,/g, '.')},${String(coord.lon).replace(/,/g, '.')},${coord.elevation || ''}`);
         pickRandomKoordinat();
-        showNotification(`Koordinat ${desaInfo.cleanName} dimuat (${kordinatList.length} titik)`, "success");
     } catch (error) {
         if (requestId !== desaCoordinatesRequestId) return;
         if (previewKordinatEl) previewKordinatEl.textContent = "Gagal memuat koordinat";
