@@ -1,5 +1,5 @@
 // sw.js - Service Worker untuk DUKOPS
-const CACHE_NAME = 'dukops-v41';
+const CACHE_NAME = 'dukops-v42';
 
 const urlsToCache = [
     'index.html',
