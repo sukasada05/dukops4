@@ -22,7 +22,6 @@ let driveReportRequestId = 0;
 let activeDriveReportKey = "";
 let loadedDriveReportKey = "";
 let tanggalWaktu = "";
-let narrativeDatePrefix = "";
 let submittedDates = [];
 let desaCounter = {};
 let deferredPrompt = null;
@@ -610,7 +609,7 @@ async function loadSelectedDesa() {
 
     selectedDesa = selectedOption.getAttribute('data-raw-name') || selectedOption.textContent || '';
     kordinatList = []; currentKoordinat = "";
-    updateKegiatanLabel(); updateNarrativePrefix(); updateDesaHeaderImage(selectedDesa);
+    updateKegiatanLabel(); updateDesaHeaderImage(selectedDesa);
 
     const desaInfo = normalizeDesaName(selectedDesa);
     const previewDesaEl = document.getElementById('previewDesa');
@@ -653,7 +652,7 @@ async function loadSelectedDesa() {
     } finally {
         if (requestId === desaCoordinatesRequestId) {
             if (loading) loading.style.display = 'none';
-            updatePreview(); updateNarrativePrefix(); checkInputCompletion();
+            updatePreview(); checkInputCompletion();
         }
     }
 }
@@ -692,7 +691,7 @@ function previewImage() {
                     img = new Image(); showNotification("Foto portrait tidak diperbolehkan.", "warning"); checkInputCompletion(); return;
                 }
                 if (kordinatList.length > 0) pickRandomKoordinat();
-                updatePreview(); updateNarrativePrefix();
+                updatePreview();
             };
             img.onerror = function() { showNotification("Gagal memuat gambar", "error"); gambarInput.value = ""; };
         };
@@ -724,7 +723,6 @@ function updateDatePreview() {
         const displayText = formatNarrativeDateTime(date);
         if (label) label.textContent = displayText;
         if (display) display.textContent = displayText;
-        updateNarrativePrefix();
     } else {
         if (display) display.textContent = 'INPUT TANGGAL';
         if (!tglEl) {
@@ -749,21 +747,6 @@ function formatNarrativeDateTime(date) {
     const dateText = date.toLocaleDateString('id-ID', { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' });
     const timeText = date.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }).replace(/:/g, '.');
     return `${dateText}, ${timeText} Wita`;
-}
-
-function updateNarrativePrefix() {
-    const narasiEl = document.getElementById('narasi');
-    if (!narasiEl || !selectedDesa || !tanggalWaktu || !img || !img.src || !img.complete || !img.naturalWidth) return;
-    const date = new Date(tanggalWaktu);
-    const dateText = date.toLocaleDateString('id-ID', { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' });
-    const nextPrefix = `${dateText}    Babinsa ${normalizeDesaName(selectedDesa).cleanName} `;
-    const currentText = narasiEl.value || '';
-    if (!currentText || currentText === narrativeDatePrefix) { narasiEl.value = nextPrefix; }
-    else if (narrativeDatePrefix && currentText.startsWith(narrativeDatePrefix)) { narasiEl.value = nextPrefix + currentText.slice(narrativeDatePrefix.length); }
-    else { return; }
-    narrativeDatePrefix = nextPrefix;
-    narasiEl.setSelectionRange(narasiEl.value.length, narasiEl.value.length);
-    autoResizeNarasi(narasiEl); checkInputCompletion();
 }
 
 function openDatePicker(event) {
@@ -876,8 +859,7 @@ async function processSubmission() {
         const zipFileNameForDownload = `${baseFileName}.zip`;
 
         const formattedDate = date.toLocaleDateString('id-ID', { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' });
-        const narasiWithoutDate = narrativeDatePrefix && narasi.startsWith(narrativeDatePrefix) ? narasi.slice(narrativeDatePrefix.length) : narasi;
-        const narasiContent = `${formattedDate}\tBabinsa ${namaDesa} ${narasiWithoutDate.trimStart()}`;
+        const narasiContent = `${formattedDate}\tBabinsa ${namaDesa} ${narasi.trimStart()}`;
 
         // === 1. KOMPRES FOTO KE JPEG (RESIZE 1280px + QUALITY 85%) ===
         const MAX_DIMENSION = 1280;
@@ -948,7 +930,6 @@ function clearInputsAfterSuccessfulSend() {
     img = new Image(); tanggalWaktu = "";
     const tanggalWaktuEl = document.getElementById('tanggalWaktu'); if (tanggalWaktuEl) tanggalWaktuEl.value = "";
     const narasiEl = document.getElementById('narasi'); if (narasiEl) narasiEl.value = "";
-    narrativeDatePrefix = "";
     const gambarEl = document.getElementById('gambar'); if (gambarEl) gambarEl.value = "";
     const gambarNama = document.getElementById('gambarNama'); if (gambarNama) gambarNama.textContent = "Belum ada foto dipilih";
     updatePreview(); resetCanvas(); checkInputCompletion();
@@ -991,7 +972,7 @@ function resetForm() {
     const previewDesaEl = document.getElementById('previewDesa'); if (previewDesaEl) previewDesaEl.textContent = "";
     const previewKordinatEl = document.getElementById('previewKordinat'); if (previewKordinatEl) previewKordinatEl.textContent = "";
     const narasiEl = document.getElementById('narasi'); if (narasiEl) narasiEl.value = "";
-    narrativeDatePrefix = ""; updateKegiatanLabel();
+    updateKegiatanLabel();
     const gambarEl = document.getElementById('gambar'); if (gambarEl) gambarEl.value = "";
     const tanggalWaktuEl = document.getElementById('tanggalWaktu'); if (tanggalWaktuEl) tanggalWaktuEl.value = "";
     const label = document.getElementById('tanggalWaktuLabelText'); if (label) label.textContent = 'Pilih tanggal & waktu';
