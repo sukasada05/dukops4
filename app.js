@@ -498,7 +498,6 @@ async function initializeApp() {
         } catch (e) {}
         setupInstallPrompt();
         resetCanvas();
-        setTimeout(() => { showNotification('✅ Sistem siap digunakan!', 'success'); }, 500);
     } catch (error) { console.error("Init error:", error); }
 }
 
