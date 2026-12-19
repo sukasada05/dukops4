@@ -1,5 +1,5 @@
 // sw.js - Service Worker untuk DUKOPS
-const CACHE_NAME = 'dukops-v45';
+const CACHE_NAME = 'dukops-v46';
 
 const urlsToCache = [
     'index.html',
@@ -19,7 +19,6 @@ self.addEventListener('install', event => {
     event.waitUntil(
         caches.open(CACHE_NAME)
             .then(cache => cache.addAll(urlsToCache))
-            .then(() => self.skipWaiting())
     );
 });
 
