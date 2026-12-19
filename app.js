@@ -25,7 +25,6 @@ let tanggalWaktu = "";
 let submittedDates = [];
 let desaCounter = {};
 let deferredPrompt = null;
-let swWaiting = null;
 const canvasPlaceholderImage = new Image();
 canvasPlaceholderImage.src = 'icons/favicon-96x96.png';
 
@@ -92,23 +91,12 @@ function isStandaloneMode() { return window.matchMedia('(display-mode: standalon
 function updateInstallButtonState() {
     const btn = getInstallButton();
     if (!btn) return;
-    if (swWaiting) {
-        btn.style.display = 'flex';
-        btn.innerHTML = '<i class="fas fa-sync-alt"></i> Update';
-        return;
-    }
     if (!isStandaloneMode() && deferredPrompt) {
         btn.style.display = 'flex';
         btn.innerHTML = '<i class="fas fa-download"></i> Install App';
         return;
     }
     btn.style.display = 'none';
-}
-
-function setWaitingServiceWorker(worker) {
-    swWaiting = worker;
-    updateInstallButtonState();
-    showNotification('⚡ Update tersedia! Tekan tombol untuk memperbarui.', 'success');
 }
 
 let currentApp = null;
@@ -462,7 +450,6 @@ function setupInstallPrompt() {
     });
     if (btn) {
         btn.addEventListener('click', async () => {
-            if (swWaiting) { swWaiting.postMessage({ type: 'SKIP_WAITING' }); return; }
             if (!deferredPrompt) return;
             deferredPrompt.prompt();
             const { outcome } = await deferredPrompt.userChoice;
@@ -477,11 +464,6 @@ function setupInstallPrompt() {
     window.addEventListener('load', updateInstallButtonState);
     document.addEventListener('visibilitychange', updateInstallButtonState);
     window.addEventListener('focus', updateInstallButtonState);
-    if ('serviceWorker' in navigator) {
-        navigator.serviceWorker.addEventListener('controllerchange', () => {
-            swWaiting = null; updateInstallButtonState(); window.location.reload();
-        });
-    }
 }
 
 // ================= FUNGSI DUKOPS =================
@@ -1134,12 +1116,26 @@ function showThankYouPopup(desaName, count) { }
 const isFileProtocol = getIsFileProtocol();
 if (!isFileProtocol && 'serviceWorker' in navigator) {
     window.addEventListener('load', function() {
-        navigator.serviceWorker.register('sw.js').then(function(registration) {
+        navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(function(registration) {
             if (registration.active) console.log('✅ Service Worker is active!');
-            if (registration.waiting) setWaitingServiceWorker(registration.waiting);
+            const checkForUpdates = function() {
+                registration.update().catch(function(error) {
+                    console.warn('❌ Service Worker update check failed:', error);
+                });
+            };
+            checkForUpdates();
+            document.addEventListener('visibilitychange', function() {
+                if (document.visibilityState === 'visible') checkForUpdates();
+            });
             registration.addEventListener('updatefound', function() {
                 const newWorker = registration.installing;
-                if (newWorker) { newWorker.addEventListener('statechange', function() { if (newWorker.state === 'installed' && navigator.serviceWorker.controller) setWaitingServiceWorker(newWorker); }); }
+                if (newWorker) {
+                    newWorker.addEventListener('statechange', function() {
+                        if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+                            console.log('✅ Pembaruan siap; akan aktif otomatis setelah aplikasi ditutup.');
+                        }
+                    });
+                }
             });
         }).catch(function(error) { console.log('❌ SW registration failed:', error); });
     });
