@@ -357,14 +357,16 @@ async function sendToBackend(action, data = {}) {
         
         if (!allowedActions.includes(action)) return { success: false, error: `Action "${action}" tidak tersedia` };
         
-        if (action === 'listFiles' || action === 'getConfig' || action === 'test') {
+        if (action === 'listFiles' || action === 'getFile' || action === 'getConfig' || action === 'test') {
             let url = `${APP_CONFIG.googleAppsScriptWebhook}?action=${action}`;
             if (action === 'listFiles') {
                 if (data.desaFilter) url += `&desaFilter=${encodeURIComponent(data.desaFilter)}`;
                 if (data.monthFilter) url += `&monthFilter=${encodeURIComponent(data.monthFilter)}`;
                 if (data.yearFilter) url += `&yearFilter=${encodeURIComponent(data.yearFilter)}`;
+                if (data.fileType) url += `&fileType=${encodeURIComponent(data.fileType)}`;
             }
-            const response = await fetch(url, { signal: createAbortSignal(15000) });
+            if (action === 'getFile' && data.fileId) url += `&fileId=${encodeURIComponent(data.fileId)}`;
+            const response = await fetch(url, { signal: createAbortSignal(action === 'getFile' ? 60000 : 15000) });
             if (!response.ok) throw new Error(`HTTP ${response.status}`);
             return await response.json();
         } else {

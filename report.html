@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dokumentasi Laporan DUKOPS</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 14px; color: #18322a; background: #f6faf7; font: 14px Arial, sans-serif; }
+    h1 { margin: 0 0 4px; font-size: 20px; }
+    #reportGroup { margin: 0 0 8px; color: #52665c; }
+    #reportStatus { min-height: 18px; margin: 0 0 12px; color: #25633c; }
+    #reportSlotGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .report-slot { min-width: 0; min-height: 180px; padding: 10px; border: 1px solid #c9d7cc; border-radius: 8px; background: #fff; }
+    .report-slot h2 { margin: 0 0 8px; font-size: 14px; }
+    .report-slot img { display: block; width: 100%; max-height: 240px; object-fit: contain; background: #eef2ef; }
+    .report-slot p { margin: 8px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .report-empty { color: #7a8980; }
+    @media (max-width: 700px) { #reportSlotGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 420px) { #reportSlotGrid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <h1>Dokumentasi Kegiatan</h1>
+  <p id="reportGroup">Pilih tahun, bulan, dan desa lalu impor ZIP dari Google Drive.</p>
+  <p id="reportStatus" role="status" aria-live="polite">Menunggu laporan.</p>
+  <div id="reportSlotGrid" aria-label="Sembilan slot laporan"></div>
+  <script src="js/report-viewer.js"></script>
+</body>
+</html>

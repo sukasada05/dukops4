@@ -17,6 +17,7 @@ Sistem pelaporan digital untuk Babinsa Koramil 05 Sukasada. Aplikasi ini digunak
   - narasi (`.txt`)
 - Upload laporan ke Google Drive
 - Tampilkan log file laporan terkirim per desa
+- Impor hingga 9 foto dan narasi dari ZIP Google Drive berdasarkan folder tahun/bulan/desa
 - Tampilan aplikasi versi PWA yang dapat diinstall
 - Service worker menyimpan aplikasi dan data wilayah agar dapat dibuka kembali saat offline
 - Menu absensi dan dashboard laporan pendukung
@@ -76,6 +77,7 @@ Setelah aplikasi berhasil dibuka saat online, halaman utama, stylesheet, skrip, 
 
 - Aplikasi memerlukan file `data/desa-list.json` dan file koordinat wilayah di folder `data/coordinates/` agar fitur pemilihan desa dan koordinat dapat berjalan.
 - Untuk fungsi upload ke Google Drive dan laporan absensi, aplikasi menggunakan endpoint Google Apps Script yang sudah dikonfigurasi dalam file JavaScript.
+- Tab **LAPORAN** membaca ZIP berdasarkan folder Drive `tahun/bulan/desa`. Agar impor foto dan narasi berfungsi, handler `getFile` pada Google Apps Script harus mengembalikan isi file sebagai `base64` menggunakan `Utilities.base64Encode(blob.getBytes())`; deployment Apps Script dilakukan terpisah dari repo ini.
 - Aplikasi ini dirancang untuk penggunaan internal/operasional Babinsa dan mungkin memerlukan penyesuaian konfigurasi sesuai lingkungan masing-masing.
 - Sinkronisasi ke aplikasi dokumentasi menggunakan penyimpanan browser, bukan sinkronisasi cloud. Laporan dalam satu dokumen harus berasal dari desa/kelurahan dan bulan yang sama; maksimal 9 laporan. Jika antrean tidak dapat dimasukkan, cetak/simpan dokumen lalu gunakan tombol **Draf Baru**; antrean akan dicoba kembali dan laporan tetap tersimpan.
 - Untuk sinkronisasi lokal, jalankan aplikasi melalui server HTTP/HTTPS (misalnya `python -m http.server 8000`); membuka berkas langsung dengan `file://` tidak menjamin dukungan penyimpanan browser yang diperlukan.

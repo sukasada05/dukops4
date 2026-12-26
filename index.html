@@ -67,10 +67,17 @@
         }
         #reportContent.active { display: block; }
         #reportContent iframe {
-            width: 100%; height: calc(100% - 34px); border: none;
+            width: 100%; height: calc(100% - 118px); border: none;
             border-radius: 8px; background: #fff;
         }
         #reportSyncStatus { margin: 0 0 8px; color: #193b2b; font-size: 13px; }
+        .drive-report-import-controls { display: flex; flex-wrap: wrap; align-items: end; gap: 8px; margin-bottom: 8px; }
+        .drive-report-import-controls label { display: grid; gap: 4px; color: #193b2b; font-size: 12px; font-weight: 700; }
+        .drive-report-import-controls select, .drive-report-import-controls button {
+            min-height: 36px; padding: 6px 10px; border: 1px solid #aab8c2; border-radius: 6px;
+        }
+        .drive-report-import-controls button { background: #14532d; color: #fff; font-weight: 700; cursor: pointer; }
+        #driveReportImportStatus { min-height: 18px; margin: 0 0 8px; color: #193b2b; font-size: 13px; }
         @media (max-width: 600px) { #reportContent { height: 72vh; padding: 6px; } }
 
         .app-banner { width: 100%; margin: 0 0 8px; overflow: hidden; border-radius: 6px; }
@@ -236,16 +243,26 @@
         <div id="hanpanganContent" style="display: none; background-color: #263a24; min-height: 100vh; width: 100%;"><iframe src="https://sukasada05.github.io/Hanpangan/" title="PIKET" style="width:100%; height:100vh; border:none; display:block;"></iframe></div>
         <div id="canvasproContent"><iframe src="https://canvaspro.sukasada1609-05.workers.dev/" title="CanvasPRO 2.1" allow="clipboard-read; clipboard-write"></iframe></div>
         <div id="reportContent">
-            <p id="reportSyncStatus" role="status">Data laporan DUKOPS akan disinkronkan ke 9 slot berdasarkan tanggal.</p>
+            <p id="reportSyncStatus" role="status">Sinkronisasi laporan lokal siap.</p>
+            <div class="drive-report-import-controls">
+                <button id="reportDriveRefresh" type="button">Muat Daftar ZIP</button>
+                <label>Tahun<select id="reportDriveYear" disabled><option value="">Tekan Muat Daftar ZIP</option></select></label>
+                <label>Bulan<select id="reportDriveMonth" disabled><option value="">Pilih tahun</option></select></label>
+                <label>Desa<select id="reportDriveVillage" disabled><option value="">Pilih bulan</option></select></label>
+                <button id="reportDriveImport" type="button" disabled>Impor ZIP ke 9 Slot</button>
+            </div>
+            <p id="driveReportImportStatus" role="status" aria-live="polite">Tekan "Muat Daftar ZIP" untuk membaca folder Google Drive.</p>
             <iframe id="reportAppFrame" title="Dokumentasi kegiatan DUKOPS" loading="lazy"
-                srcdoc="<p style='font-family:Arial,sans-serif;padding:24px'>Aplikasi dokumentasi belum tersedia. Antrean laporan DUKOPS tetap tersimpan pada perangkat ini.</p>"></iframe>
+                src="report.html"></iframe>
         </div>
     </div>
 
     <div id="absenScreenshotArea" style="position: fixed; left: -9999px; top: 0; width: 500px; background: white;"></div>
     <script src="js/indonesian-voice.js"></script>
+    <script src="js/report-archive.js"></script>
     <script src="js/report-sync.js"></script>
     <script src="app.js"></script>
+    <script src="js/drive-report-import.js"></script>
     <script>
         // License gate: access requires a renewal key after December 31, 2027.
         (function () {

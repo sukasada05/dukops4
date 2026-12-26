@@ -10,6 +10,7 @@
     let databasePromise;
     let receiverReady = false;
     let blockedReportId = null;
+    let preparingReport = false;
 
     function openDatabase() {
         if (databasePromise) return databasePromise;
@@ -73,8 +74,9 @@
     }
 
     function postQueuedReports() {
-        if (!receiverReady || !frame?.contentWindow) return;
-        readQueue().then((reports) => {
+        if (!receiverReady || !frame?.contentWindow || preparingReport) return;
+        preparingReport = true;
+        readQueue().then(async (reports) => {
             if (!reports.length) {
                 setStatus("Sinkronisasi selesai. Semua laporan DUKOPS sudah masuk ke dokumentasi.");
                 return;
@@ -84,6 +86,7 @@
             if (blockedReportId === reports[0].id) return;
             if (pending.size) return;
             const report = reports[0];
+            const extracted = await window.DukopsReportArchive.extract(report.blob);
             const timer = setTimeout(() => {
                 pending.delete(report.id);
                 setStatus("Sinkronisasi belum mendapat jawaban. Data tetap tersimpan dan akan dicoba lagi saat dokumentasi dibuka.");
@@ -92,11 +95,20 @@
             frame.contentWindow.postMessage({
                 type: "DUKOPS_REPORT_SYNC_IMPORT",
                 id: report.id,
-                report: { id: report.id, blob: report.blob }
+                report: {
+                    id: report.id,
+                    village: report.village,
+                    date: report.date,
+                    imageBlob: extracted.imageBlob,
+                    imageName: extracted.imageName,
+                    narrative: extracted.narrative
+                }
             }, targetOrigin());
         }).catch((error) => {
             console.error("Gagal membaca antrean sinkronisasi DUKOPS:", error);
             setStatus(`Sinkronisasi gagal: ${error.message}`);
+        }).finally(() => {
+            preparingReport = false;
         });
     }
 
