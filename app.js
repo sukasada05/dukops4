@@ -362,6 +362,7 @@ async function sendToBackend(action, data = {}) {
             if (action === 'listFiles') {
                 if (data.desaFilter) url += `&desaFilter=${encodeURIComponent(data.desaFilter)}`;
                 if (data.monthFilter) url += `&monthFilter=${encodeURIComponent(data.monthFilter)}`;
+                if (data.yearFilter) url += `&yearFilter=${encodeURIComponent(data.yearFilter)}`;
             }
             const response = await fetch(url, { signal: createAbortSignal(15000) });
             if (!response.ok) throw new Error(`HTTP ${response.status}`);
@@ -408,7 +409,8 @@ async function updateDriveReportLog(force = false) {
 
     const monthName = selectedDate.toLocaleDateString('id-ID', { month: 'long' });
     const monthYear = selectedDate.toLocaleDateString('id-ID', { month: 'long', year: 'numeric' });
-    const reportKey = `${desaInfo.cleanName.toLowerCase()}|${monthName.toLowerCase()}`;
+    const selectedYear = selectedDate.getFullYear();
+    const reportKey = `${desaInfo.cleanName.toLowerCase()}|${monthName.toLowerCase()}|${selectedYear}`;
     if (!force && (activeDriveReportKey === reportKey || loadedDriveReportKey === reportKey)) return null;
 
     const requestId = ++driveReportRequestId;
@@ -419,7 +421,8 @@ async function updateDriveReportLog(force = false) {
     try {
         const result = await sendToBackend('listFiles', {
             desaFilter: desaInfo.cleanName,
-            monthFilter: monthName
+            monthFilter: monthName,
+            yearFilter: String(selectedYear)
         });
         if (requestId !== driveReportRequestId) return null;
         if (!result || result.success === false) throw new Error(result && result.error ? result.error : "Gagal memuat.");
@@ -438,9 +441,10 @@ async function updateDriveReportLog(force = false) {
             if (!name) return null;
             const cleanName = String(name).trim();
             const dateMatch = cleanName.match(/^(?:\d+\.\s*)?.+?\s+(\d{1,2})\s+(\d{1,2})\s+(\d{4})\.zip$/i);
+            const fileYear = dateMatch ? Number(dateMatch[3]) : null;
             const dateValue = dateMatch ? new Date(Number(dateMatch[3]), Number(dateMatch[2]) - 1, Number(dateMatch[1])).getTime() : Number.POSITIVE_INFINITY;
-            return { file, name: cleanName, dateValue };
-        }).filter(item => item && /\.zip$/i.test(item.name) && item.name.toLowerCase().startsWith(`${desaInfo.cleanName.toLowerCase()} `));
+            return { file, name: cleanName, dateValue, fileYear };
+        }).filter(item => item && item.fileYear === selectedYear && /\.zip$/i.test(item.name) && item.name.toLowerCase().startsWith(`${desaInfo.cleanName.toLowerCase()} `));
         
         zipFiles.sort((a, b) => a.dateValue - b.dateValue || a.name.localeCompare(b.name, 'id'));
 
