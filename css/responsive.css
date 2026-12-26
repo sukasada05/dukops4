@@ -565,7 +565,7 @@
 .nav-tab-buttons {
     display: grid;
     flex: 0 0 100%;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: clamp(3px, 1vw, 8px);
     width: 100%;
 }

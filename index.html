@@ -56,6 +56,19 @@
             border-radius: 12px; background: #1a2744;
         }
         @media (max-width: 600px) { #canvasproContent { height: 70vh; } }
+        #laporanFolderContent {
+            display: none;
+            padding: 0;
+            margin-top: 10px;
+            height: 82vh;
+            overflow: hidden;
+        }
+        #laporanFolderContent.active { display: block; }
+        #laporanFolderContent iframe {
+            width: 100%; height: 100%; border: none;
+            border-radius: 12px; background: #f4f6f7;
+        }
+        @media (max-width: 600px) { #laporanFolderContent { height: 72vh; } }
         #reportContent {
             display: none;
             padding: 10px;
@@ -197,6 +210,7 @@
                 <button class="nav-btn nav-btn-dukops active" id="btnDukops" onclick="showDukops()">DUKOPS</button>
                 <button class="nav-btn nav-btn-hanpangan" id="btnHanpangan" onclick="showHanpangan()">PIKET</button>
                 <button class="nav-btn nav-btn-canvaspro" id="btnCanvaspro" onclick="showCanvaspro()">CanvasPRO</button>
+                <button class="nav-btn nav-btn-laporan" id="btnLaporan" onclick="showLaporan()"><i class="fas fa-file-lines" aria-hidden="true"></i> LAPORAN</button>
                 <a class="nav-btn nav-btn-kalenderbali" href="https://kalenderbali.org/" target="_blank" rel="noopener noreferrer" aria-label="Buka Kalender Bali di tab baru"><i class="fas fa-calendar-days" aria-hidden="true"></i>Kalender Bali</a>
             </div>
         </div>
@@ -242,6 +256,9 @@
         <div id="absenContent" style="display: none;"><div class="absen-card"><div class="absen-filter-row"><div class="form-group"><label>📅 TAHUN</label><select id="absenTahunSelect"><option>Memuat...</option></select></div><div class="form-group"><label>📆 BULAN</label><select id="absenBulanSelect" disabled><option>Pilih tahun</option></select></div></div></div><div id="absenResultContainer"></div><div class="absen-info-text">✨ Mangsatria@2026</div></div>
         <div id="hanpanganContent" style="display: none; background-color: #263a24; min-height: 100vh; width: 100%;"><iframe src="https://sukasada05.github.io/Hanpangan/" title="PIKET" style="width:100%; height:100vh; border:none; display:block;"></iframe></div>
         <div id="canvasproContent"><iframe src="https://canvaspro.sukasada1609-05.workers.dev/" title="CanvasPRO 2.1" allow="clipboard-read; clipboard-write"></iframe></div>
+        <div id="laporanFolderContent" aria-label="Aplikasi laporan">
+            <iframe src="lapdusingops-main/index.html" title="LAPORAN" loading="lazy"></iframe>
+        </div>
         <div id="reportContent">
             <p id="reportSyncStatus" role="status">Sinkronisasi laporan lokal siap.</p>
             <div class="drive-report-import-controls">
@@ -339,6 +356,7 @@
         })();
 
         function showCanvaspro() {
+            hideLaporanFolder();
             document.getElementById('dukopsContent').style.display = 'none';
             document.getElementById('absenContent').style.display = 'none';
             document.getElementById('hanpanganContent').style.display = 'none';
@@ -348,7 +366,24 @@
             document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
             document.getElementById('btnCanvaspro').classList.add('active');
         }
+        function hideLaporanFolder() {
+            const laporanContent = document.getElementById('laporanFolderContent');
+            laporanContent.style.display = 'none';
+            laporanContent.classList.remove('active');
+        }
+        function showLaporan() {
+            ['dukopsContent', 'absenContent', 'hanpanganContent', 'canvasproContent', 'reportContent'].forEach(id => {
+                const content = document.getElementById(id);
+                content.style.display = 'none';
+                content.classList.remove('active');
+            });
+            document.querySelectorAll('.nav-btn').forEach(button => button.classList.remove('active'));
+            document.getElementById('laporanFolderContent').style.display = 'block';
+            document.getElementById('laporanFolderContent').classList.add('active');
+            document.getElementById('btnLaporan').classList.add('active');
+        }
         function showReportApp() {
+            hideLaporanFolder();
             document.getElementById('dukopsContent').style.display = 'none';
             document.getElementById('absenContent').style.display = 'none';
             document.getElementById('hanpanganContent').style.display = 'none';
@@ -363,6 +398,7 @@
 
         const origShowDukops = window.showDukops || function() {};
         window.showDukops = function() {
+            hideLaporanFolder();
             document.getElementById('canvasproContent').style.display = 'none';
             document.getElementById('canvasproContent').classList.remove('active');
             document.getElementById('dukopsContent').style.display = 'block';
@@ -376,6 +412,7 @@
         };
         const origShowAbsenTab = window.showAbsenTab || function() {};
         window.showAbsenTab = function() {
+            hideLaporanFolder();
             document.getElementById('canvasproContent').style.display = 'none';
             document.getElementById('canvasproContent').classList.remove('active');
             document.getElementById('dukopsContent').style.display = 'none';
@@ -389,6 +426,7 @@
         };
         const origShowHanpangan = window.showHanpangan || function() {};
         window.showHanpangan = function() {
+            hideLaporanFolder();
             document.getElementById('canvasproContent').style.display = 'none';
             document.getElementById('canvasproContent').classList.remove('active');
             document.getElementById('dukopsContent').style.display = 'none';
