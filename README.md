@@ -13,15 +13,14 @@ Sistem pelaporan digital untuk Babinsa Koramil 05 Sukasada. Aplikasi ini digunak
 - Isi narasi kegiatan secara otomatis dengan format yang konsisten
 - Generate preview foto dengan watermark desa, koordinat, dan tanggal
 - Ekspor laporan menjadi file ZIP berisi:
-  - foto kegiatan (`.jpg`, format JPEG)
+  - foto kegiatan (`.png`)
   - narasi (`.txt`)
 - Upload laporan ke Google Drive
 - Tampilkan log file laporan terkirim per desa
-- Impor hingga 9 foto, narasi TXT, dan metadata JSON dari ZIP Google Drive berdasarkan folder tahun/bulan/desa serta kecocokan nama desa
 - Tampilan aplikasi versi PWA yang dapat diinstall
 - Service worker menyimpan aplikasi dan data wilayah agar dapat dibuka kembali saat offline
 - Menu absensi dan dashboard laporan pendukung
-- Tab **LAPORAN** yang membuka aplikasi dokumentasi 9 foto dari folder `lapdusingops-main/`
+- Tab **LAPORAN** yang menggabungkan aplikasi dokumentasi 9 foto dalam satu tampilan
 - Sinkronisasi lokal otomatis: setiap laporan DUKOPS yang dikirim masuk ke slot foto dan narasi sesuai tanggal, lalu tersimpan sebagai draf pada browser/perangkat yang sama
 
 ## Struktur repo
@@ -63,6 +62,19 @@ Lalu buka:
 http://localhost:8000/
 ```
 
+## Build dengan Turborepo
+
+Repo ini menggunakan Turborepo untuk menjalankan build aplikasi statis:
+
+```bash
+npm install
+npm run dev
+npm run build
+npm run preview
+```
+
+Hasil build tersedia di folder `dist/`. Workflow GitHub Pages juga membangun dan menerbitkan folder `dist/` secara otomatis.
+
 ## PWA dan GitHub Pages
 
 Aplikasi tersedia di [https://babinsa05.github.io/tombolkd/](https://babinsa05.github.io/tombolkd/) dan dipublikasikan otomatis dari folder root branch `main` melalui GitHub Pages.
@@ -77,9 +89,7 @@ Setelah aplikasi berhasil dibuka saat online, halaman utama, stylesheet, skrip, 
 
 - Aplikasi memerlukan file `data/desa-list.json` dan file koordinat wilayah di folder `data/coordinates/` agar fitur pemilihan desa dan koordinat dapat berjalan.
 - Untuk fungsi upload ke Google Drive dan laporan absensi, aplikasi menggunakan endpoint Google Apps Script yang sudah dikonfigurasi dalam file JavaScript.
-- Integrasi impor ZIP lama pada `reportContent` membaca ZIP berdasarkan folder Drive `tahun/bulan/desa`. Agar impor foto dan narasi berfungsi, handler `getFile` pada Google Apps Script harus mengembalikan isi file sebagai `base64` menggunakan `Utilities.base64Encode(blob.getBytes())`; deployment Apps Script dilakukan terpisah dari repo ini.
 - Aplikasi ini dirancang untuk penggunaan internal/operasional Babinsa dan mungkin memerlukan penyesuaian konfigurasi sesuai lingkungan masing-masing.
-- GitHub Pages bersifat publik dan tidak memverifikasi PIN di sisi server. Jangan mengandalkan PIN yang ditanam di HTML/JavaScript; perlindungan PIN memerlukan domain khusus yang dilindungi Cloudflare Access atau autentikasi backend.
 - Sinkronisasi ke aplikasi dokumentasi menggunakan penyimpanan browser, bukan sinkronisasi cloud. Laporan dalam satu dokumen harus berasal dari desa/kelurahan dan bulan yang sama; maksimal 9 laporan. Jika antrean tidak dapat dimasukkan, cetak/simpan dokumen lalu gunakan tombol **Draf Baru**; antrean akan dicoba kembali dan laporan tetap tersimpan.
 - Untuk sinkronisasi lokal, jalankan aplikasi melalui server HTTP/HTTPS (misalnya `python -m http.server 8000`); membuka berkas langsung dengan `file://` tidak menjamin dukungan penyimpanan browser yang diperlukan.
 

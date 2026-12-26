@@ -8,7 +8,6 @@ const CDN_URLS = [
 const CDN_HOSTS = new Set(['cdnjs.cloudflare.com', 'cdn.jsdelivr.net']);
 const PRECACHE_URLS = [
     'index.html',
-    'report.html',
     'aktivasi.html',
     'thankyou.html',
     'app.js',
@@ -16,10 +15,8 @@ const PRECACHE_URLS = [
     'site.webmanifest',
     'js/indonesian-voice.js',
     'js/report-sync.js',
-    'js/report-archive.js',
-    'js/report-viewer.js',
-    'js/drive-report-import.js',
     'js/thankyou-speech.js',
+    'js/header-background.js',
     'css/main.css',
     'css/action-buttons.css',
     'css/attendance.css',

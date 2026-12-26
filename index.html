@@ -36,6 +36,7 @@
 
     <!-- CSS MODULAR -->
     <link rel="stylesheet" href="css/main.css">
+    <script src="js/header-background.js" defer></script>
     <!-- Sembunyikan tooltip indikator Supabase -->
     <style>
         .indicator-tooltip { display: none !important; }
@@ -56,19 +57,6 @@
             border-radius: 12px; background: #1a2744;
         }
         @media (max-width: 600px) { #canvasproContent { height: 70vh; } }
-        #laporanFolderContent {
-            display: none;
-            padding: 0;
-            margin-top: 10px;
-            height: 82vh;
-            overflow: hidden;
-        }
-        #laporanFolderContent.active { display: block; }
-        #laporanFolderContent iframe {
-            width: 100%; height: 100%; border: none;
-            border-radius: 12px; background: #f4f6f7;
-        }
-        @media (max-width: 600px) { #laporanFolderContent { height: 72vh; } }
         #reportContent {
             display: none;
             padding: 10px;
@@ -80,17 +68,10 @@
         }
         #reportContent.active { display: block; }
         #reportContent iframe {
-            width: 100%; height: calc(100% - 118px); border: none;
+            width: 100%; height: calc(100% - 34px); border: none;
             border-radius: 8px; background: #fff;
         }
         #reportSyncStatus { margin: 0 0 8px; color: #193b2b; font-size: 13px; }
-        .drive-report-import-controls { display: flex; flex-wrap: wrap; align-items: end; gap: 8px; margin-bottom: 8px; }
-        .drive-report-import-controls label { display: grid; gap: 4px; color: #193b2b; font-size: 12px; font-weight: 700; }
-        .drive-report-import-controls select, .drive-report-import-controls button {
-            min-height: 36px; padding: 6px 10px; border: 1px solid #aab8c2; border-radius: 6px;
-        }
-        .drive-report-import-controls button { background: #14532d; color: #fff; font-weight: 700; cursor: pointer; }
-        #driveReportImportStatus { min-height: 18px; margin: 0 0 8px; color: #193b2b; font-size: 13px; }
         @media (max-width: 600px) { #reportContent { height: 72vh; padding: 6px; } }
 
         .app-banner { width: 100%; margin: 0 0 8px; overflow: hidden; border-radius: 6px; }
@@ -210,7 +191,6 @@
                 <button class="nav-btn nav-btn-dukops active" id="btnDukops" onclick="showDukops()">DUKOPS</button>
                 <button class="nav-btn nav-btn-hanpangan" id="btnHanpangan" onclick="showHanpangan()">PIKET</button>
                 <button class="nav-btn nav-btn-canvaspro" id="btnCanvaspro" onclick="showCanvaspro()">CanvasPRO</button>
-                <button class="nav-btn nav-btn-laporan" id="btnLaporan" onclick="showLaporan()"><i class="fas fa-file-lines" aria-hidden="true"></i> LAPORAN</button>
                 <a class="nav-btn nav-btn-kalenderbali" href="https://kalenderbali.org/" target="_blank" rel="noopener noreferrer" aria-label="Buka Kalender Bali di tab baru"><i class="fas fa-calendar-days" aria-hidden="true"></i>Kalender Bali</a>
             </div>
         </div>
@@ -256,35 +236,22 @@
         <div id="absenContent" style="display: none;"><div class="absen-card"><div class="absen-filter-row"><div class="form-group"><label>📅 TAHUN</label><select id="absenTahunSelect"><option>Memuat...</option></select></div><div class="form-group"><label>📆 BULAN</label><select id="absenBulanSelect" disabled><option>Pilih tahun</option></select></div></div></div><div id="absenResultContainer"></div><div class="absen-info-text">✨ Mangsatria@2026</div></div>
         <div id="hanpanganContent" style="display: none; background-color: #263a24; min-height: 100vh; width: 100%;"><iframe src="https://sukasada05.github.io/Hanpangan/" title="PIKET" style="width:100%; height:100vh; border:none; display:block;"></iframe></div>
         <div id="canvasproContent"><iframe src="https://canvaspro.sukasada1609-05.workers.dev/" title="CanvasPRO 2.1" allow="clipboard-read; clipboard-write"></iframe></div>
-        <div id="laporanFolderContent" aria-label="Aplikasi laporan">
-            <iframe src="lapdusingops-main/index.html" title="LAPORAN" loading="lazy"></iframe>
-        </div>
         <div id="reportContent">
-            <p id="reportSyncStatus" role="status">Sinkronisasi laporan lokal siap.</p>
-            <div class="drive-report-import-controls">
-                <button id="reportDriveRefresh" type="button">Muat Daftar ZIP</button>
-                <label>Tahun<select id="reportDriveYear" disabled><option value="">Tekan Muat Daftar ZIP</option></select></label>
-                <label>Bulan<select id="reportDriveMonth" disabled><option value="">Pilih tahun</option></select></label>
-                <label>Desa<select id="reportDriveVillage" disabled><option value="">Pilih bulan</option></select></label>
-                <button id="reportDriveImport" type="button" disabled>Impor ZIP ke 9 Slot</button>
-            </div>
-            <p id="driveReportImportStatus" role="status" aria-live="polite">Tekan "Muat Daftar ZIP" untuk membaca folder Google Drive.</p>
+            <p id="reportSyncStatus" role="status">Data laporan DUKOPS akan disinkronkan ke 9 slot berdasarkan tanggal.</p>
             <iframe id="reportAppFrame" title="Dokumentasi kegiatan DUKOPS" loading="lazy"
-                src="report.html"></iframe>
+                srcdoc="<p style='font-family:Arial,sans-serif;padding:24px'>Aplikasi dokumentasi belum tersedia. Antrean laporan DUKOPS tetap tersimpan pada perangkat ini.</p>"></iframe>
         </div>
     </div>
 
     <div id="absenScreenshotArea" style="position: fixed; left: -9999px; top: 0; width: 500px; background: white;"></div>
     <script src="js/indonesian-voice.js"></script>
-    <script src="js/report-archive.js"></script>
     <script src="js/report-sync.js"></script>
     <script src="app.js"></script>
-    <script src="js/drive-report-import.js"></script>
     <script>
-        // License gate: access requires a renewal key after December 31, 2027.
+        // License gate: access requires a renewal key after December 31, 2026.
         (function () {
-            const expiryDate = new Date(2028, 0, 1);
-            const renewalKey = 'DUKOPS-RESET-2027';
+            const expiryDate = new Date(2027, 0, 1);
+            const renewalKey = 'DUKOPS-RESET-2026';
             const storageKey = 'dukopsLicenseRenewed';
             const isExpired = () => {
                 const now = new Date();
@@ -306,7 +273,7 @@
                 gate.style.cssText = 'position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(3,10,22,.96);font-family:Arial,sans-serif;';
                 gate.innerHTML = '<div style="width:min(440px,100%);box-sizing:border-box;padding:28px;border:1px solid #7daeff;border-radius:18px;background:#10213a;color:#fff;text-align:center;box-shadow:0 20px 60px #0009">' +
                     '<h2 id="licenseGateTitle" style="margin:0 0 12px;color:#f4d878">Application License Expired</h2>' +
-                    '<p style="line-height:1.55;color:#e3eaf5">This application license expired on December 31, 2027. Enter a valid renewal key to reopen DUKOPS.</p>' +
+                    '<p style="line-height:1.55;color:#e3eaf5">This application license expired on December 31, 2026. Enter a valid renewal key to reopen DUKOPS.</p>' +
                     '<label for="licenseRenewalKey" style="display:block;margin:18px 0 8px;text-align:left">Renewal key</label>' +
                     '<input id="licenseRenewalKey" type="password" autocomplete="off" style="box-sizing:border-box;width:100%;padding:13px;border:1px solid #7daeff;border-radius:9px;background:#071426;color:#fff;font-size:16px">' +
                     '<p id="licenseGateError" role="alert" style="min-height:20px;color:#ff8a80"></p>' +
@@ -356,7 +323,6 @@
         })();
 
         function showCanvaspro() {
-            hideLaporanFolder();
             document.getElementById('dukopsContent').style.display = 'none';
             document.getElementById('absenContent').style.display = 'none';
             document.getElementById('hanpanganContent').style.display = 'none';
@@ -366,24 +332,7 @@
             document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
             document.getElementById('btnCanvaspro').classList.add('active');
         }
-        function hideLaporanFolder() {
-            const laporanContent = document.getElementById('laporanFolderContent');
-            laporanContent.style.display = 'none';
-            laporanContent.classList.remove('active');
-        }
-        function showLaporan() {
-            ['dukopsContent', 'absenContent', 'hanpanganContent', 'canvasproContent', 'reportContent'].forEach(id => {
-                const content = document.getElementById(id);
-                content.style.display = 'none';
-                content.classList.remove('active');
-            });
-            document.querySelectorAll('.nav-btn').forEach(button => button.classList.remove('active'));
-            document.getElementById('laporanFolderContent').style.display = 'block';
-            document.getElementById('laporanFolderContent').classList.add('active');
-            document.getElementById('btnLaporan').classList.add('active');
-        }
         function showReportApp() {
-            hideLaporanFolder();
             document.getElementById('dukopsContent').style.display = 'none';
             document.getElementById('absenContent').style.display = 'none';
             document.getElementById('hanpanganContent').style.display = 'none';
@@ -398,7 +347,6 @@
 
         const origShowDukops = window.showDukops || function() {};
         window.showDukops = function() {
-            hideLaporanFolder();
             document.getElementById('canvasproContent').style.display = 'none';
             document.getElementById('canvasproContent').classList.remove('active');
             document.getElementById('dukopsContent').style.display = 'block';
@@ -412,7 +360,6 @@
         };
         const origShowAbsenTab = window.showAbsenTab || function() {};
         window.showAbsenTab = function() {
-            hideLaporanFolder();
             document.getElementById('canvasproContent').style.display = 'none';
             document.getElementById('canvasproContent').classList.remove('active');
             document.getElementById('dukopsContent').style.display = 'none';
@@ -426,7 +373,6 @@
         };
         const origShowHanpangan = window.showHanpangan || function() {};
         window.showHanpangan = function() {
-            hideLaporanFolder();
             document.getElementById('canvasproContent').style.display = 'none';
             document.getElementById('canvasproContent').classList.remove('active');
             document.getElementById('dukopsContent').style.display = 'none';
