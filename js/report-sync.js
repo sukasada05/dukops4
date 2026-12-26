@@ -86,7 +86,7 @@
             if (blockedReportId === reports[0].id) return;
             if (pending.size) return;
             const report = reports[0];
-            const extracted = await window.DukopsReportArchive.extract(report.blob);
+            const extracted = await window.DukopsReportArchive.extract(report.blob, report.village);
             const timer = setTimeout(() => {
                 pending.delete(report.id);
                 setStatus("Sinkronisasi belum mendapat jawaban. Data tetap tersimpan dan akan dicoba lagi saat dokumentasi dibuka.");
@@ -101,7 +101,8 @@
                     date: report.date,
                     imageBlob: extracted.imageBlob,
                     imageName: extracted.imageName,
-                    narrative: extracted.narrative
+                    narrative: extracted.narrative,
+                    metadata: extracted.metadata
                 }
             }, targetOrigin());
         }).catch((error) => {

@@ -185,7 +185,7 @@
                 if (typeof result.base64 !== "string" || !result.base64) {
                     throw new Error("Endpoint Apps Script getFile belum mengembalikan base64 untuk ZIP. Perbarui handler getFile di Apps Script.");
                 }
-                const extracted = await window.DukopsReportArchive.extract(decodeBase64(result.base64));
+                const extracted = await window.DukopsReportArchive.extract(decodeBase64(result.base64), village);
                 await sendDriveImport(file.id, {
                     village,
                     date: reportDate(file),
@@ -194,7 +194,8 @@
                     fileName: file.name,
                     imageBlob: extracted.imageBlob,
                     imageName: extracted.imageName,
-                    narrative: extracted.narrative
+                    narrative: extracted.narrative,
+                    metadata: extracted.metadata
                 });
                 imported++;
             }

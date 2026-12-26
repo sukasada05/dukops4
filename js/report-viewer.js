@@ -50,6 +50,14 @@
                 const narrative = document.createElement("p");
                 narrative.textContent = report.narrative;
                 slot.appendChild(narrative);
+                const metadata = document.createElement("details");
+                const metadataSummary = document.createElement("summary");
+                metadataSummary.textContent = "Metadata JSON";
+                metadata.appendChild(metadataSummary);
+                const metadataContent = document.createElement("pre");
+                metadataContent.textContent = JSON.stringify(report.metadata, null, 2);
+                metadata.appendChild(metadataContent);
+                slot.appendChild(metadata);
                 const fileName = document.createElement("p");
                 fileName.className = "report-empty";
                 fileName.textContent = `${report.date} · ${report.name}`;
@@ -81,7 +89,8 @@
             date: typeof report.date === "string" ? report.date : "",
             imageBlob: report.imageBlob,
             name: typeof report.imageName === "string" ? report.imageName : "Foto laporan",
-            narrative: report.narrative
+            narrative: report.narrative,
+            metadata: report.metadata
         });
         render();
         return { duplicate: false };

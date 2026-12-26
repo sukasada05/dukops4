@@ -17,7 +17,7 @@ Sistem pelaporan digital untuk Babinsa Koramil 05 Sukasada. Aplikasi ini digunak
   - narasi (`.txt`)
 - Upload laporan ke Google Drive
 - Tampilkan log file laporan terkirim per desa
-- Impor hingga 9 foto dan narasi dari ZIP Google Drive berdasarkan folder tahun/bulan/desa
+- Impor hingga 9 foto, narasi TXT, dan metadata JSON dari ZIP Google Drive berdasarkan folder tahun/bulan/desa serta kecocokan nama desa
 - Tampilan aplikasi versi PWA yang dapat diinstall
 - Service worker menyimpan aplikasi dan data wilayah agar dapat dibuka kembali saat offline
 - Menu absensi dan dashboard laporan pendukung
