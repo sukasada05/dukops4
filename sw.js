@@ -115,7 +115,7 @@ self.addEventListener('fetch', event => {
     if (request.mode === 'navigate') {
         event.respondWith((async () => {
             try {
-                const response = await fetch(request);
+                const response = await fetch(request, { cache: 'no-cache' });
                 if (response && response.ok) {
                     const cache = await caches.open(CACHE_NAME);
                     await cache.put(request, response.clone());
@@ -135,16 +135,22 @@ self.addEventListener('fetch', event => {
     }
 
     event.respondWith((async () => {
-        const cached = await caches.match(request, { ignoreSearch: true });
-        if (cached) return cached;
+        const isSameOrigin = url.origin === self.location.origin;
+        if (!isSameOrigin) {
+            const cached = await caches.match(request, { ignoreSearch: true });
+            if (cached) return cached;
+        }
+
         try {
-            const response = await fetch(request);
+            const response = await fetch(request, isSameOrigin ? { cache: 'no-cache' } : undefined);
             if (response && (response.ok || response.type === 'opaque')) {
                 const cache = await caches.open(CACHE_NAME);
                 await cache.put(request, response.clone());
             }
             return response;
         } catch (error) {
+            const cached = await caches.match(request, { ignoreSearch: true });
+            if (cached) return cached;
             return new Response('Offline: resource is not cached.', {
                 status: 503,
                 headers: { 'Content-Type': 'text/plain; charset=utf-8' }

@@ -90,11 +90,15 @@ window.DUKOPS_RENEWAL_KEY = '';
 
 Key ini berada di kode JavaScript sisi browser, jadi dapat dilihat oleh pengguna aplikasi. Jangan gunakan key ini sebagai mekanisme untuk melindungi rahasia atau data sensitif.
 
-## PWA dan GitHub Pages
+## PWA, APK Android, dan GitHub Pages
 
-Aplikasi tersedia di [https://babinsa05.github.io/tombolkd/](https://babinsa05.github.io/tombolkd/) dan dipublikasikan otomatis dari folder root branch `main` melalui GitHub Pages.
+Aplikasi tersedia di [https://sukasada05.github.io/dukops4/](https://sukasada05.github.io/dukops4/) dan dipublikasikan otomatis dari folder root branch `main` melalui GitHub Pages.
 
-Gunakan tombol **Install App** bila browser menampilkan pilihan instalasi. Jika pilihan otomatis tidak tersedia di Android, gunakan menu browser **Install app** atau **Tambahkan ke layar utama**; di iPhone/iPad, buka menu Bagikan Safari lalu pilih **Tambahkan ke Layar Utama**. Proyek ini menyediakan PWA yang dapat dipasang dari browser, bukan file APK.
+Gunakan tombol **Install App** bila browser menampilkan pilihan instalasi. Jika pilihan otomatis tidak tersedia di Android, gunakan menu browser **Install app** atau **Tambahkan ke layar utama**; di iPhone/iPad, buka menu Bagikan Safari lalu pilih **Tambahkan ke Layar Utama**. Selain PWA, proyek ini juga menyediakan APK Android.
+
+Proyek ini juga menyediakan pembungkus Android di folder `android/`. Aplikasi Android memuat situs GitHub Pages tersebut, sehingga perubahan konten yang sudah ter-deploy akan tampil saat aplikasi dibuka kembali dengan koneksi internet. Perubahan kode Android tidak ikut diperbarui otomatis dan memerlukan APK baru.
+
+Workflow **Build Android APK** membuat APK debug setiap ada push ke branch `main`. Unduh melalui **Actions → Build Android APK → Artifacts → dukops-android-apk**. APK ini belum ditandatangani untuk distribusi Play Store.
 
 Saat versi baru tersedia dan selesai diunduh, service worker mengaktifkannya lalu aplikasi memuat ulang otomatis tanpa konfirmasi. Pemeriksaan berlangsung saat aplikasi dibuka atau kembali aktif dengan koneksi internet. Simpan pekerjaan yang sedang diisi sebelum memperbarui karena halaman akan dimuat ulang.
 
