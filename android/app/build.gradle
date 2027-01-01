@@ -2,6 +2,8 @@ plugins {
     id 'com.android.application'
 }
 
+def releaseVersionCode = providers.gradleProperty('versionCode').getOrElse('1').toInteger()
+
 android {
     namespace 'id.sukasada05.dukops'
     compileSdk 35
@@ -10,7 +12,24 @@ android {
         applicationId 'id.sukasada05.dukops'
         minSdk 23
         targetSdk 34
-        versionCode 1
-        versionName '1.0.0'
+        versionCode releaseVersionCode
+        versionName "1.0.${releaseVersionCode}"
+    }
+
+    signingConfigs {
+        release {
+            def keystorePath = System.getenv('ANDROID_KEYSTORE_PATH')
+            storeFile file(keystorePath ?: "${buildDir}/dukops-release-key.jks")
+            storePassword System.getenv('ANDROID_KEYSTORE_PASSWORD') ?: ''
+            keyAlias System.getenv('ANDROID_KEY_ALIAS') ?: ''
+            keyPassword System.getenv('ANDROID_KEY_PASSWORD') ?: ''
+        }
+    }
+
+    buildTypes {
+        release {
+            signingConfig signingConfigs.release
+            minifyEnabled false
+        }
     }
 }

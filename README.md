@@ -98,7 +98,20 @@ Gunakan tombol **Install App** bila browser menampilkan pilihan instalasi. Jika 
 
 Proyek ini juga menyediakan pembungkus Android di folder `android/`. Aplikasi Android memuat situs GitHub Pages tersebut, sehingga perubahan konten yang sudah ter-deploy akan tampil saat aplikasi dibuka kembali dengan koneksi internet. Perubahan kode Android tidak ikut diperbarui otomatis dan memerlukan APK baru.
 
-Workflow **Build Android APK** membuat APK debug setiap ada push ke branch `main`. Unduh melalui **Actions → Build Android APK → Artifacts → dukops-android-apk**. APK ini belum ditandatangani untuk distribusi Play Store.
+Workflow **Build Android APK** membuat APK release bertanda tangan setiap ada push ke branch `main`. Sebelum build, buat keystore Android yang aman dan tambahkan rahasianya di **Settings → Secrets and variables → Actions**:
+
+- `ANDROID_KEYSTORE_BASE64` — isi file keystore yang sudah di-Base64
+- `ANDROID_KEYSTORE_PASSWORD` — kata sandi keystore
+- `ANDROID_KEY_ALIAS` — alias kunci
+- `ANDROID_KEY_PASSWORD` — kata sandi kunci
+
+Buat keystore satu kali, misalnya melalui **Build → Generate Signed Bundle / APK** di Android Studio. Di PowerShell, ubah file keystore menjadi satu baris Base64 dengan:
+
+```powershell
+[Convert]::ToBase64String([IO.File]::ReadAllBytes("dukops-release.jks")) | Set-Clipboard
+```
+
+Tempel hasilnya ke secret `ANDROID_KEYSTORE_BASE64`, lalu isi tiga secret lainnya dengan nilai keystore yang sama. Simpan cadangan keystore dan kata sandinya dengan aman; semua pembaruan APK harus memakai kunci yang sama. APK debug yang dibuat sebelum konfigurasi ini memiliki tanda tangan berbeda dan harus di-uninstall satu kali sebelum memasang APK release pertama; data lokal aplikasi dapat terhapus. Build selanjutnya dapat memperbarui aplikasi tanpa uninstall. Unduh APK melalui **Actions → Build Android APK → Artifacts → dukops-android-apk**.
 
 Saat versi baru tersedia dan selesai diunduh, service worker mengaktifkannya lalu aplikasi memuat ulang otomatis tanpa konfirmasi. Pemeriksaan berlangsung saat aplikasi dibuka atau kembali aktif dengan koneksi internet. Simpan pekerjaan yang sedang diisi sebelum memperbarui karena halaman akan dimuat ulang.
 
