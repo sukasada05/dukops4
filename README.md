@@ -75,21 +75,6 @@ npm run preview
 
 Hasil build tersedia di folder `dist/`. Workflow GitHub Pages juga membangun dan menerbitkan folder `dist/` secara otomatis.
 
-## Aktivasi key
-
-Pengaturan key aktivasi berada di `js/license-config.js`:
-
-```js
-window.DUKOPS_RENEWAL_KEY = '';
-```
-
-- Nilai kosong menonaktifkan kunci aplikasi sehingga aplikasi terbuka.
-- Untuk mengunci aplikasi, admin mengisi nilai dengan key yang diinginkan, misalnya `DUKOPS-RESET-2026`, lalu menerbitkan perubahan.
-- Saat key diisi, pengguna perlu memasukkan key yang sama melalui halaman aktivasi. `aktivasi.html` menggunakan konfigurasi yang sama; tidak perlu mengubah key di halaman tersebut.
-- Aktivasi tersimpan di penyimpanan browser pada perangkat pengguna. Jika key diganti, pengguna yang aktivasi sebelumnya dengan key berbeda perlu mengaktivasi ulang. Saat aplikasi dibuka dengan konfigurasi key kosong, aktivasi tersimpan di browser tersebut dihapus.
-
-Key ini berada di kode JavaScript sisi browser, jadi dapat dilihat oleh pengguna aplikasi. Jangan gunakan key ini sebagai mekanisme untuk melindungi rahasia atau data sensitif.
-
 ## PWA, APK Android, dan GitHub Pages
 
 Aplikasi tersedia di [https://sukasada05.github.io/dukops4/](https://sukasada05.github.io/dukops4/) dan dipublikasikan otomatis dari folder root branch `main` melalui GitHub Pages.
