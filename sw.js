@@ -1,5 +1,5 @@
 // Service worker for DUKOPS
-const CACHE_NAME = 'dukops-v57';
+const CACHE_NAME = 'dukops-v58';
 const CDN_URLS = [
     'https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js',
     'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css',
@@ -8,7 +8,6 @@ const CDN_URLS = [
 const CDN_HOSTS = new Set(['cdnjs.cloudflare.com', 'cdn.jsdelivr.net']);
 const PRECACHE_URLS = [
     'index.html',
-    'aktivasi.html',
     'thankyou.html',
     'app.js',
     'html2canvas.min.js',
@@ -16,7 +15,6 @@ const PRECACHE_URLS = [
     'js/indonesian-voice.js',
     'js/report-sync.js',
     'js/thankyou-speech.js',
-    'js/header-background.js',
     'css/main.css',
     'css/action-buttons.css',
     'css/attendance.css',
@@ -25,7 +23,6 @@ const PRECACHE_URLS = [
     'css/cursor.css',
     'css/form.css',
     'css/hanpangan.css',
-    'css/header.css',
     'css/navigation.css',
     'css/notification.css',
     'css/popup.css',
@@ -55,7 +52,6 @@ const PRECACHE_URLS = [
     'data/coordinates/Wanagiri.json',
     'running-txt/running.txt',
     'header/header-background.png',
-    'header/kamuflase.png',
     'logo/logo-1.png',
     'icons/favicon.ico',
     'icons/favicon.svg',

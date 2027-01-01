@@ -36,7 +36,6 @@
 
     <!-- CSS MODULAR -->
     <link rel="stylesheet" href="css/main.css">
-    <script src="js/header-background.js" defer></script>
     <!-- Sembunyikan tooltip indikator Supabase -->
     <style>
         .indicator-tooltip { display: none !important; }
@@ -81,7 +80,7 @@
         .village-start-screen .splash-content {
             width: 92vw; max-width: 430px; width: min(92vw, 430px);
             padding: 34px 20px 24px; box-sizing: border-box;
-            background-image: linear-gradient(rgba(11, 22, 10, 0.78), rgba(11, 22, 10, 0.88)), url('header/kamuflase.png');
+            background-image: linear-gradient(rgba(11, 22, 10, 0.78), rgba(11, 22, 10, 0.88)), url('kamuflase.png');
             background-size: cover; background-position: center;
             border: 1px solid rgba(135, 187, 255, 0.7); border-radius: 22px;
             box-shadow: 0 20px 55px rgba(0, 0, 0, 0.55);
@@ -247,6 +246,7 @@
     <script src="js/indonesian-voice.js"></script>
     <script src="js/report-sync.js"></script>
     <script src="app.js"></script>
+    <script>
         // Ensure desa list loads after app.js is available
         (function(){
             try {
