@@ -33,10 +33,14 @@
 </button>
     </form>
   </main>
+  <script src="js/license-config.js"></script>
   <script>
     (() => {
-      // Keep in sync with the activation check in index.html.
-      const renewalKey = 'DUKOPS-RESET-2026';
+      const renewalKey = (window.DUKOPS_RENEWAL_KEY || '').trim().toUpperCase();
+      if (!renewalKey) {
+        window.location.replace('./index.html');
+        return;
+      }
       const storageKey = 'dukopsLicenseRenewed';
       const message = document.getElementById('message');
       const input = document.getElementById('renewalKey');

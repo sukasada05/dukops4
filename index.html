@@ -247,16 +247,16 @@
     <script src="js/indonesian-voice.js"></script>
     <script src="js/report-sync.js"></script>
     <script src="app.js"></script>
+    <script src="js/license-config.js"></script>
     <script>
-        // License gate: access requires a renewal key after December 31, 2026.
+        // A non-empty admin key enables the license gate.
         (function () {
-            const expiryDate = new Date(2027, 0, 1);
-            const renewalKey = 'DUKOPS-RESET-2026';
+            const renewalKey = (window.DUKOPS_RENEWAL_KEY || '').trim().toUpperCase();
             const storageKey = 'dukopsLicenseRenewed';
-            const isExpired = () => {
-                const now = new Date();
-                return new Date(now.getFullYear(), now.getMonth(), now.getDate()) >= expiryDate;
-            };
+            if (!renewalKey) {
+                try { localStorage.removeItem(storageKey); }
+                catch (error) { console.warn('Could not clear the saved DUKOPS activation.', error); }
+            }
             const hasRenewal = () => {
                 try { return localStorage.getItem(storageKey) === renewalKey; }
                 catch (error) { return false; }
@@ -264,7 +264,7 @@
             let gate = null;
 
             function showLicenseGate() {
-                if (gate || !isExpired() || hasRenewal()) return;
+                if (!renewalKey || gate || hasRenewal()) return;
                 gate = document.createElement('div');
                 gate.id = 'dukopsLicenseGate';
                 gate.setAttribute('role', 'dialog');
@@ -272,8 +272,8 @@
                 gate.setAttribute('aria-labelledby', 'licenseGateTitle');
                 gate.style.cssText = 'position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(3,10,22,.96);font-family:Arial,sans-serif;';
                 gate.innerHTML = '<div style="width:min(440px,100%);box-sizing:border-box;padding:28px;border:1px solid #7daeff;border-radius:18px;background:#10213a;color:#fff;text-align:center;box-shadow:0 20px 60px #0009">' +
-                    '<h2 id="licenseGateTitle" style="margin:0 0 12px;color:#f4d878">Application License Expired</h2>' +
-                    '<p style="line-height:1.55;color:#e3eaf5">This application license expired on December 31, 2026. Enter a valid renewal key to reopen DUKOPS.</p>' +
+                    '<h2 id="licenseGateTitle" style="margin:0 0 12px;color:#f4d878">Application Locked</h2>' +
+                    '<p style="line-height:1.55;color:#e3eaf5">Enter the activation key configured by the administrator to open DUKOPS.</p>' +
                     '<label for="licenseRenewalKey" style="display:block;margin:18px 0 8px;text-align:left">Renewal key</label>' +
                     '<input id="licenseRenewalKey" type="password" autocomplete="off" style="box-sizing:border-box;width:100%;padding:13px;border:1px solid #7daeff;border-radius:9px;background:#071426;color:#fff;font-size:16px">' +
                     '<p id="licenseGateError" role="alert" style="min-height:20px;color:#ff8a80"></p>' +
@@ -303,14 +303,14 @@
 
             const originalContinue = window.continueToDashboard;
             window.continueToDashboard = async function (...args) {
-                if (isExpired() && !hasRenewal()) {
+                if (renewalKey && !hasRenewal()) {
                     showLicenseGate();
                     return;
                 }
                 if (typeof originalContinue === 'function') return originalContinue.apply(this, args);
             };
 
-            if (isExpired() && !hasRenewal()) showLicenseGate();
+            if (renewalKey && !hasRenewal()) showLicenseGate();
         })();
 
         // Ensure desa list loads after app.js is available
